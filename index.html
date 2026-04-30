@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>WOLFLIX Masterclass: Moana Live Action</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        island: {
+                            sand: '#fef08a',       
+                            sandDark: '#ca8a04',   
+                            water: '#06b6d4',      
+                            wood: '#78350f',       
+                            text: '#451a03'        
+                        },
+                        ocean: {
+                            deep: '#0f172a',       
+                            water: '#0284c7',      
+                            text: '#f8fafc',       
+                            magic: '#34d399',      
+                            star: '#e0f2fe'        
+                        }
+                    },
+                    fontFamily: {
+                        tribal: ['"Baloo 2"', 'cursive'],
+                        base: ['Nunito', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* ==================================================================
+           DYNAMIC THEME ENGINE: MOTUNUI (ISLAND) vs OPEN OCEAN
+           ================================================================== */
+        
+        :root {
+            /* Theme 1: Serene Tropical Ocean (Updated) */
+            --bg-top: #38bdf8;     /* sky-400 - Serene ocean blue */
+            --bg-bot: #0369a1;     /* sky-700 - Deep tropical blue */
+            --panel-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #082f49;
+            --text-muted: #0369a1;
+            --accent: #0284c7;
+            --accent-glow: rgba(2, 132, 199, 0.4);
+            --border-color: #7dd3fc;
+            --card-shadow: 0 10px 25px rgba(2, 132, 199, 0.3);
+            --btn-text: #ffffff;
+            --bg-pattern: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2.5L22.5 16 25 13.5V0h2v13.5L29.5 16l2.5-2.5V20h8v2h-8v2.5L29.5 27 27 29.5V40h-2V29.5L22.5 27 20 24.5V22H0v-2h20v.5z' fill='%23ffffff' fill-opacity='0.15' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        body.theme-ocean {
+            /* Theme 2: Open Ocean (Dark, Starry, Deep) */
+            --bg-top: #0f172a;
+            --bg-bot: #1e3a8a;
+            --panel-bg: rgba(15, 23, 42, 0.85); 
+            --text-main: #f8fafc;
+            --text-muted: #bae6fd;
+            --accent: #34d399; /* Te Fiti Green */
+            --accent-glow: rgba(52, 211, 153, 0.5);
+            --border-color: #0284c7;
+            --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            --btn-text: #0f172a;
+            --bg-pattern: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e0f2fe' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='1'/%3E%3Ccircle cx='13' cy='13' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        body {
+            background-color: var(--bg-bot);
+            background-image: var(--bg-pattern), linear-gradient(135deg, var(--bg-top), var(--bg-bot));
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: var(--font-base);
+            transition: background 1s ease-in-out;
+            overflow: hidden;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* --- Ambient Wave Bottom Fillers --- */
+        .ocean-waves-2 {
+            position: fixed; bottom: 64px; left: 0; width: 100%; height: 35vh;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.15' d='M0,224L60,202.7C120,181,240,139,360,138.7C480,139,600,181,720,202.7C840,224,960,224,1080,208C1200,192,1320,160,1380,144L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover; background-repeat: no-repeat; background-position: bottom center;
+            z-index: 0; pointer-events: none; transition: opacity 1s;
+        }
+        .ocean-waves {
+            position: fixed; bottom: 64px; left: 0; width: 100%; height: 25vh;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.3' d='M0,160L60,170.7C120,181,240,203,360,192C480,181,600,139,720,133.3C840,128,960,160,1080,170.7C1200,181,1320,171,1380,165.3L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'%3E%3C/path%3E%3C/svg%3E");
+            background-size: cover; background-repeat: no-repeat; background-position: bottom center;
+            z-index: 1; pointer-events: none; transition: opacity 1s;
+        }
+        body.theme-ocean .ocean-waves, body.theme-ocean .ocean-waves-2 { opacity: 0.05; }
+
+        h1, h2, h3, .font-tribal { font-family: 'Baloo 2', cursive; letter-spacing: 1px; }
+
+        /* Component Styles */
+        .moana-panel {
+            background: var(--panel-bg); backdrop-filter: blur(12px);
+            border: 2px solid var(--border-color); box-shadow: var(--card-shadow);
+            border-radius: 1.5rem; transition: all 0.5s ease;
+        }
+
+        .moana-btn {
+            background-color: var(--accent); color: var(--btn-text);
+            font-family: 'Baloo 2', cursive; font-size: 1.25rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            box-shadow: 0 0 15px var(--accent-glow); transition: all 0.3s ease;
+            border-radius: 1rem; border: 2px solid transparent;
+        }
+        .moana-btn:hover { transform: scale(1.05); box-shadow: 0 0 25px var(--accent-glow); filter: brightness(1.1); }
+        
+        .moana-btn-outline {
+            background-color: transparent; color: var(--text-main); border: 2px solid var(--accent);
+        }
+        .moana-btn-outline:hover { background-color: var(--accent); color: var(--btn-text); }
+
+        .text-accent { color: var(--accent); transition: color 0.5s ease; }
+        .border-accent { border-color: var(--accent); transition: border-color 0.5s ease; }
+
+        /* Slide System */
+        .slide {
+            display: none; opacity: 0; width: 100%; height: 100%;
+            flex-direction: column; align-items: center; justify-content: center;
+            padding: 1.5rem 1.5rem 6rem 1.5rem; box-sizing: border-box;
+            position: relative; z-index: 10;
+        }
+        .slide.active { display: flex; animation: fadeMoana 0.8s forwards; }
+        @keyframes fadeMoana {
+            0% { opacity: 0; transform: translateY(15px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Custom Interactive Elements & Follow-up Box */
+        .interactive-card { cursor: pointer; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .interactive-card:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 20px var(--accent-glow); }
+        .reveal-content { max-height: 0; opacity: 0; overflow: hidden; transition: all 0.4s ease; }
+        .interactive-card.open .reveal-content { max-height: 400px; opacity: 1; margin-top: 1rem; padding-top: 1rem; border-top: 2px dashed var(--border-color); }
+
+        .follow-up-box {
+            background: linear-gradient(90deg, rgba(2, 132, 199, 0.1) 0%, transparent 100%);
+            border-left: 4px solid var(--accent);
+            padding: 0.75rem 1rem; border-radius: 0 0.5rem 0.5rem 0;
+            margin-top: 1rem;
+        }
+        body.theme-ocean .follow-up-box {
+            background: linear-gradient(90deg, rgba(52, 211, 153, 0.1) 0%, transparent 100%);
+        }
+
+        /* Thematic Speaking Starter */
+        .speaking-starter {
+            background: linear-gradient(90deg, var(--accent-glow) 0%, transparent 100%);
+            border-left: 6px solid var(--accent); border-radius: 0 1.5rem 1.5rem 0;
+            padding: 1.5rem 2rem; margin-top: 1.5rem; position: relative; overflow: hidden; text-align: left;
+        }
+        .speaking-starter::before {
+            content: '🌊'; position: absolute; right: 10px; bottom: -15px;
+            font-size: 5rem; opacity: 0.15; pointer-events: none;
+        }
+
+        /* Tapa Cloth Vocabulary Pattern */
+        .tapa-cloth {
+            background-color: #d97706;
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2.5L22.5 16 25 13.5V0h2v13.5L29.5 16l2.5-2.5V20h8v2h-8v2.5L29.5 27 27 29.5V40h-2V29.5L22.5 27 20 24.5V22H0v-2h20v.5z' fill='%2378350f' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+            border: 8px solid #78350f; box-shadow: inset 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        /* The Heart of Te Fiti */
+        .te-fiti-stone {
+            width: 120px; height: 120px; border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #a7f3d0, #10b981, #064e3b);
+            box-shadow: 0 0 40px #34d399, inset 0 0 20px #a7f3d0;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; transition: all 0.5s ease; animation: pulseStone 3s infinite alternate;
+        }
+        .te-fiti-stone:hover { transform: scale(1.1); box-shadow: 0 0 60px #6ee7b7, inset 0 0 30px #d1fae5; }
+        .te-fiti-stone::after { content: '🌀'; font-size: 4rem; opacity: 0.5; mix-blend-mode: overlay; }
+        @keyframes pulseStone { 0% { filter: brightness(1); } 100% { filter: brightness(1.3); } }
+
+        /* --- THE OCEAN WAVE TRANSITION --- */
+        #ocean-wave {
+            position: fixed; bottom: 0; left: 0; width: 100vw; height: 0vh;
+            background: linear-gradient(to top, #0ea5e9 0%, #38bdf8 80%, rgba(255,255,255,0.8) 100%);
+            z-index: 9999; pointer-events: none; transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+            border-top-left-radius: 50% 20px; border-top-right-radius: 50% 20px;
+        }
+        .wave-crash { height: 100vh !important; border-radius: 0 !important; }
+
+        /* Praise Pop-up Animation */
+        @keyframes popUpPraise {
+            0% { transform: translate(-50%, -50%) scale(0.2) rotate(-5deg); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.1) rotate(2deg); opacity: 1; filter: drop-shadow(0 0 20px var(--accent)); }
+            100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; filter: drop-shadow(0 0 10px var(--accent)); }
+        }
+        .praise-anim { animation: popUpPraise 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+    </style>
+</head>
+<body class="selection:bg-[var(--accent)] selection:text-[var(--btn-text)] theme-island">
+
+    <!-- AMBIENT WAVES -->
+    <div class="ocean-waves-2"></div>
+    <div class="ocean-waves"></div>
+
+    <!-- OCEAN WAVE TRANSITION DIV -->
+    <div id="ocean-wave"></div>
+
+    <!-- GIANT PRAISE POPUP -->
+    <div id="praise-popup" class="fixed top-1/2 left-1/2 hidden text-accent font-black text-5xl md:text-7xl text-center z-[10000] drop-shadow-[0_5px_10px_rgba(0,0,0,0.8)] uppercase tracking-tighter w-full pointer-events-none transform -translate-x-1/2 -translate-y-1/2 font-tribal">
+        <span id="praise-text" class="bg-[var(--panel-bg)] px-8 py-4 border-4 border-accent rounded-3xl inline-block shadow-2xl"></span>
+    </div>
+
+    <!-- TOP BAR -->
+    <header class="fixed top-0 left-0 w-full h-16 moana-panel rounded-none border-t-0 border-l-0 border-r-0 border-b-2 z-40 flex items-center justify-between px-4 md:px-6 transition-colors duration-1000">
+        <div class="flex items-center gap-2 md:gap-4">
+            <span class="text-3xl drop-shadow-md">🌊</span>
+            <h1 class="font-tribal font-black tracking-widest text-xl text-[var(--text-main)] uppercase hidden md:block">Teacher's Guide</h1>
+            <span class="border-2 border-accent text-accent font-bold text-[10px] md:text-xs px-2 md:px-3 py-1 rounded-full tracking-widest md:ml-2">LEVEL: A2/B1</span>
+        </div>
+        <div class="flex items-center gap-3 md:gap-4">
+            <!-- Praise System -->
+            <div class="flex items-center gap-2 bg-[var(--text-main)]/5 border border-[var(--border-color)] rounded-xl px-3 py-1 shadow-inner mr-1 md:mr-2">
+                <span class="hidden lg:inline text-[10px] opacity-70 font-bold mr-1 uppercase tracking-widest">Praise:</span>
+                <button onclick="triggerPraise('WAYFINDER! ⛵')" class="text-xl hover:scale-125 transition-transform drop-shadow-md" title="Wayfinder!">⛵</button>
+                <button onclick="triggerPraise('MASTER NAVIGATOR! 🌊')" class="text-xl hover:scale-125 transition-transform drop-shadow-md" title="Master Navigator!">🌊</button>
+                <button onclick="triggerPraise('THE OCEAN CHOSE YOU! 🐚')" class="text-xl hover:scale-125 transition-transform drop-shadow-md" title="The Ocean Chose You!">🐚</button>
+            </div>
+
+            <button onclick="toggleFullscreen()" class="font-base text-[10px] md:text-xs font-bold moana-btn-outline px-3 py-1.5 uppercase tracking-widest rounded-lg hidden sm:block">
+                FULLSCREEN
+            </button>
+            <button onclick="toggleNotepad()" class="font-base text-[10px] md:text-xs font-bold moana-btn px-4 py-1.5 uppercase tracking-widest shadow-md">
+                Notes
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER -->
+    <div class="flex flex-col flex-1 w-full max-w-[1400px] mx-auto z-10 p-2 md:p-6 overflow-hidden">
+        
+        <main class="flex-1 relative overflow-y-auto no-scrollbar rounded-3xl pt-16 md:pt-0 pb-20">
+            
+            <!-- ========================================== -->
+            <!-- ACT I: MOTUNUI (THE IDENTITY)              -->
+            <!-- ========================================== -->
+
+            <!-- PAGE 1: COVER -->
+            <section class="slide active text-center" id="slide-0">
+                <div class="max-w-4xl mx-auto flex flex-col items-center">
+                    <div class="w-full max-w-sm moana-panel p-3 mb-8 shadow-2xl rounded-3xl relative border-4 border-[var(--border-color)] transform -rotate-2 hover:rotate-0 transition-transform duration-300">
+                        <img src="https://static0.moviewebimages.com/wordpress/wp-content/uploads/sharedimages/2026/03/8kpmnbbb8rp1wg99thlcz9jauqo.jpg?q=70&fit=contain&w=480&dpr=1" alt="Moana Cover" class="w-full h-auto object-cover rounded-2xl">
+                    </div>
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-muted mb-4 border-2 border-[var(--border-color)] px-4 py-1 rounded-full bg-[var(--panel-bg)]">WOLFLIX Masterclass</span>
+                    <h1 class="text-6xl md:text-8xl font-tribal font-black mb-2 text-accent drop-shadow-xl uppercase tracking-widest">Moana</h1>
+                    <h2 class="text-xl md:text-3xl font-bold font-tribal text-main mb-8 uppercase tracking-widest opacity-80">The Calling</h2>
+                    
+                    <div class="moana-panel p-8 mb-10 max-w-2xl border-b-8 border-accent">
+                        <p class="text-xl md:text-2xl font-bold italic opacity-90">
+                            "The ocean is calling you. Do you know who you are?"
+                        </p>
+                    </div>
+                    
+                    <button onclick="nextSlide()" class="moana-btn px-10 py-4 text-xl flex items-center gap-3">
+                        Enter the Village <span>🌴</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- PAGE 2: WELCOME DIRECTIVE -->
+            <section class="slide" id="slide-1">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Directive 01</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">Welcome, Guide</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-xl leading-relaxed">
+                    <p class="mb-6 font-bold text-2xl border-b-2 border-[var(--border-color)] pb-4">This class is about heritage, destiny, and the future.</p>
+                    <p class="mb-6 opacity-90">Your Pre-Intermediate (A2/B1) student will explore the deep connection with nature and the courage to leave their comfort zone.</p>
+                    <div class="bg-[var(--bg-bot)]/10 p-6 rounded-2xl border border-[var(--border-color)]">
+                        <h3 class="font-tribal uppercase text-lg mb-3 accent-text tracking-widest font-black">Grammar Targets:</h3>
+                        <ul class="list-none pl-2 font-bold text-lg space-y-3 opacity-90">
+                            <li class="flex items-center gap-2"><span class="text-2xl">🐚</span> <strong>Gerunds as Subjects:</strong> (Ex: "Navigating is our history").</li>
+                            <li class="flex items-center gap-2"><span class="text-2xl">✨</span> <strong>First Conditional:</strong> (Ex: "If I find the heart, I will save my people").</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 3: WARM UP 1 (ANCESTRY) -->
+            <section class="slide" id="slide-2">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Warm-Up Phase</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">Your Origins</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-center">
+                    <span class="text-8xl mb-6 block drop-shadow-md">🛖</span>
+                    <p class="text-3xl font-bold mb-6 leading-relaxed max-w-2xl mx-auto opacity-90">
+                        "Where are your ancestors from? Did they travel far to live where you are now?"
+                    </p>
+                    
+                    <div class="speaking-starter mx-auto max-w-2xl">
+                        <p class="font-bold text-accent font-tribal text-xl mb-2 tracking-widest">🗣️ Wayfinder Starter:</p>
+                        <p class="italic text-xl font-medium">"My ancestors originally came from... and I feel connected to..."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 4: WARM UP 2 (NATURE) -->
+            <section class="slide" id="slide-3">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Warm-Up Phase</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">The Elements</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto w-full mb-8">
+                    <div class="moana-panel p-10 text-center hover:scale-105 transition-transform cursor-pointer border-t-8 border-green-600">
+                        <span class="text-7xl mb-4 block">⛰️</span>
+                        <h3 class="text-3xl font-tribal font-black mb-4">Mountain Person</h3>
+                        <p class="text-lg opacity-80 font-bold">You prefer the stability of the land, the forests, and the heights.</p>
+                    </div>
+                    <div class="moana-panel p-10 text-center hover:scale-105 transition-transform cursor-pointer border-t-8 border-blue-500">
+                        <span class="text-7xl mb-4 block">🌊</span>
+                        <h3 class="text-3xl font-tribal font-black mb-4">Ocean Person</h3>
+                        <p class="text-lg opacity-80 font-bold">You prefer the sound of the waves, the beach, and the unknown.</p>
+                    </div>
+                </div>
+
+                <div class="moana-panel p-8 max-w-4xl mx-auto w-full text-center">
+                    <p class="text-2xl font-bold opacity-90">"Which one are you? Why?"</p>
+                    <div class="speaking-starter mx-auto max-w-2xl">
+                        <p class="font-bold text-accent font-tribal text-xl mb-2 tracking-widest">🗣️ Wayfinder Starter:</p>
+                        <p class="italic text-xl font-medium">"I am definitely an Ocean/Mountain person because..."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 5: THE WAYFINDER'S KIT (LEXICON 1) -->
+            <section class="slide" id="slide-4">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm text-yellow-300 text-center drop-shadow-md">The Wayfinder's Kit</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-8 text-center font-black text-white drop-shadow-[0_0_10px_rgba(0,0,0,0.5)]">Oceanic Vocabulary</h1>
+                <p class="text-center text-lg mb-8 font-bold text-white drop-shadow-md">Click the symbols on the Tapa cloth to learn the nouns.</p>
+                
+                <div class="tapa-cloth p-8 md:p-12 rounded-2xl max-w-5xl mx-auto w-full">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="moana-panel p-6 text-center interactive-card" onclick="this.classList.toggle('open')">
+                            <h3 class="font-tribal font-black text-2xl uppercase tracking-widest mb-2">Ancestor</h3>
+                            <div class="reveal-content text-left">
+                                <p class="text-lg mb-2 font-bold opacity-90">A person in your family from the past.</p>
+                                <p class="text-base italic opacity-80 border-l-2 border-accent pl-2 mb-3">"Our ancestors were voyagers."</p>
+                                <div class="follow-up-box">
+                                    <p class="font-bold text-accent text-xs uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                    <p class="font-medium text-sm">Do you know any interesting stories about your ancestors?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="moana-panel p-6 text-center interactive-card" onclick="this.classList.toggle('open')">
+                            <h3 class="font-tribal font-black text-2xl uppercase tracking-widest mb-2">Reef</h3>
+                            <div class="reveal-content text-left">
+                                <p class="text-lg mb-2 font-bold opacity-90">A line of rocks or coral in the ocean.</p>
+                                <p class="text-base italic opacity-80 border-l-2 border-accent pl-2 mb-3">"No one goes beyond the reef."</p>
+                                <div class="follow-up-box">
+                                    <p class="font-bold text-accent text-xs uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                    <p class="font-medium text-sm">What is a "reef" or barrier holding you back in your life right now?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="moana-panel p-6 text-center interactive-card" onclick="this.classList.toggle('open')">
+                            <h3 class="font-tribal font-black text-2xl uppercase tracking-widest mb-2">Horizon</h3>
+                            <div class="reveal-content text-left">
+                                <p class="text-lg mb-2 font-bold opacity-90">The line where the earth/sea meets the sky.</p>
+                                <p class="text-base italic opacity-80 border-l-2 border-accent pl-2 mb-3">"See the line where the sky meets the sea?"</p>
+                                <div class="follow-up-box">
+                                    <p class="font-bold text-accent text-xs uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                    <p class="font-medium text-sm">What goals are currently on your horizon?</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="moana-panel p-6 text-center interactive-card" onclick="this.classList.toggle('open')">
+                            <h3 class="font-tribal font-black text-2xl uppercase tracking-widest mb-2">Voyage</h3>
+                            <div class="reveal-content text-left">
+                                <p class="text-lg mb-2 font-bold opacity-90">A long journey involving travel by sea.</p>
+                                <p class="text-base italic opacity-80 border-l-2 border-accent pl-2 mb-3">"We are preparing for a long voyage."</p>
+                                <div class="follow-up-box">
+                                    <p class="font-bold text-accent text-xs uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                    <p class="font-medium text-sm">If you could take a one-year voyage anywhere, where would you go?</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 6: THE DANGERS BEYOND (LEXICON 2) - NEW -->
+            <section class="slide" id="slide-5">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Threat Assessment</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-8 text-center font-black">The Dangers Beyond</h1>
+                <p class="text-center text-lg mb-8 font-bold opacity-90 max-w-2xl mx-auto">Wayfinders must know their enemies. Click the cards to learn these mythical threats.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto w-full">
+                    <div class="moana-panel p-6 text-center interactive-card border-t-8 border-orange-800" onclick="this.classList.toggle('open')">
+                        <span class="text-6xl mb-4 block">🥥</span>
+                        <h3 class="font-tribal font-black text-2xl uppercase tracking-widest mb-2">Kakamora</h3>
+                        <p class="text-lg font-bold opacity-90 border-b border-[var(--border-color)] pb-2 mb-2">Coconut Pirates</p>
+                        <div class="reveal-content text-left">
+                            <p class="text-base italic opacity-80 mb-2">"They are cute, but they will steal everything on your boat."</p>
+                            <div class="follow-up-box">
+                                <p class="font-bold text-accent text-xs uppercase tracking-widest mb-1">🗣️ Prompt:</p>
+                                <p class="font-medium text-sm">Have you ever underestimated something that looked harmless?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="moana-panel p-6 text-center interactive-card border-t-8 border-red-600" onclick="this.classList.toggle('open')">
+                        <span class="text-6xl mb-4 block">🌋</span>
+                        <h3 class="font-tribal font-black text-2xl uppercase tracking-widest mb-2">Lava Demon</h3>
+                        <p class="text-lg font-bold opacity-90 border-b border-[var(--border-color)] pb-2 mb-2">Te Kā</p>
+                        <div class="reveal-content text-left">
+                            <p class="text-base italic opacity-80 mb-2">"A monster of fire and earth that protects the ocean barriers."</p>
+                            <div class="follow-up-box">
+                                <p class="font-bold text-accent text-xs uppercase tracking-widest mb-1">🗣️ Prompt:</p>
+                                <p class="font-medium text-sm">What is your biggest "demon" (fear or obstacle) right now?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="moana-panel p-6 text-center interactive-card border-t-8 border-purple-800" onclick="this.classList.toggle('open')">
+                        <span class="text-6xl mb-4 block">🦀</span>
+                        <h3 class="font-tribal font-black text-2xl uppercase tracking-widest mb-2">Lalotai</h3>
+                        <p class="text-lg font-bold opacity-90 border-b border-[var(--border-color)] pb-2 mb-2">Realm of Monsters</p>
+                        <div class="reveal-content text-left">
+                            <p class="text-base italic opacity-80 mb-2">"A dark underwater world where giant crabs and spirits live."</p>
+                            <div class="follow-up-box">
+                                <p class="font-bold text-accent text-xs uppercase tracking-widest mb-1">🗣️ Prompt:</p>
+                                <p class="font-medium text-sm">Would you rather explore deep space or the deep ocean?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- ACT II: THE ANCESTRAL CALL (Grammar 1)     -->
+            <!-- ========================================== -->
+
+            <!-- PAGE 7: GRAMMAR 1 -->
+            <section class="slide" id="slide-6">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Grammar Focus</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">Gerunds as Subjects</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-center">
+                    <p class="text-2xl font-bold mb-6 opacity-90">When we want to talk about an action as a concept or duty, we add <strong class="accent-text text-3xl">-ING</strong> to the verb and put it at the beginning of the sentence.</p>
+                    
+                    <div class="bg-[var(--bg-top)]/30 p-6 rounded-2xl border border-[var(--border-color)] inline-block mt-4 text-left">
+                        <p class="text-2xl font-bold mb-4">"<span class="accent-text underline">Navigat<strong>ing</strong></span> is in our blood."</p>
+                        <p class="text-2xl font-bold">"<span class="accent-text underline">Protect<strong>ing</strong></span> the island is my duty."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 8: CULTURAL REVIEW (GRAMMAR DRILL) -->
+            <section class="slide" id="slide-7">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Interactive Challenge</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-8 text-center font-black">The Voyagers</h1>
+                <p class="text-center text-xl mb-8 opacity-80 font-bold max-w-2xl mx-auto">Complete the sentences about the ancient ships using Gerunds.</p>
+
+                <div class="space-y-6 max-w-4xl mx-auto w-full text-2xl font-bold">
+                    <div class="moana-panel p-6 rounded-xl flex items-center justify-between cursor-pointer interactive-card" onclick="this.innerHTML = '<p><span class=\'accent-text underline px-2\'>Sailing</span> the ocean is dangerous.</p><div class=\'follow-up-box mt-4 text-left\'><p class=\'font-bold text-accent text-sm uppercase tracking-widest mb-1\'>🗣️ Discussion Prompt:</p><p class=\'font-medium text-base text-[var(--text-main)]\'>What is the most dangerous thing you have ever done?</p></div>'">
+                        <p><span class="border-b-4 border-[var(--border-color)] px-8 mx-2 text-transparent">___</span> (sail) the ocean is dangerous.</p>
+                        <span class="text-sm opacity-50 uppercase tracking-widest">Click to reveal</span>
+                    </div>
+                    <div class="moana-panel p-6 rounded-xl flex items-center justify-between cursor-pointer interactive-card" onclick="this.innerHTML = '<p><span class=\'accent-text underline px-2\'>Finding</span> new islands is important.</p><div class=\'follow-up-box mt-4 text-left\'><p class=\'font-bold text-accent text-sm uppercase tracking-widest mb-1\'>🗣️ Discussion Prompt:</p><p class=\'font-medium text-base text-[var(--text-main)]\'>If you found a new, undiscovered island, what would you name it?</p></div>'">
+                        <p><span class="border-b-4 border-[var(--border-color)] px-8 mx-2 text-transparent">___</span> (find) new islands is important.</p>
+                        <span class="text-sm opacity-50 uppercase tracking-widest">Click to reveal</span>
+                    </div>
+                    <div class="moana-panel p-6 rounded-xl flex items-center justify-between cursor-pointer interactive-card" onclick="this.innerHTML = '<p><span class=\'accent-text underline px-2\'>Leaving</span> the reef is forbidden.</p><div class=\'follow-up-box mt-4 text-left\'><p class=\'font-bold text-accent text-sm uppercase tracking-widest mb-1\'>🗣️ Discussion Prompt:</p><p class=\'font-medium text-base text-[var(--text-main)]\'>Why do you think adults sometimes create strict rules for younger people?</p></div>'">
+                        <p><span class="border-b-4 border-[var(--border-color)] px-8 mx-2 text-transparent">___</span> (leave) the reef is forbidden.</p>
+                        <span class="text-sm opacity-50 uppercase tracking-widest">Click to reveal</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 9: SPEAKING GERUNDS (NEW) -->
+            <section class="slide" id="slide-8">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Applied Grammar</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">Personal Duties</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-center">
+                    <p class="text-3xl font-bold mb-6 leading-relaxed opacity-90 font-tribal italic">
+                        "Protecting the island is my duty."
+                    </p>
+                    <p class="text-xl font-bold mb-8 opacity-80">
+                        Think about your own life, your family, or your job. What is your main duty?
+                    </p>
+                    
+                    <div class="speaking-starter mx-auto max-w-2xl text-left">
+                        <p class="font-bold text-accent font-tribal text-xl mb-2 tracking-widest">🗣️ Wayfinder Starter:</p>
+                        <p class="italic text-xl font-medium">"For me, [ taking care of my family / studying hard ] is my main duty because..."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 10: VOCABULARY (THE DEMIGOD) -->
+            <section class="slide" id="slide-9">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Dossier</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">The Demigod</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full flex flex-col md:flex-row gap-8 items-center border-t-8 border-[var(--border-color)]">
+                    <div class="w-48 h-64 bg-slate-900 border-4 border-slate-700 rounded-3xl flex flex-col items-center justify-center shrink-0 shadow-2xl relative overflow-hidden text-white text-center">
+                        <span class="text-7xl mb-2 opacity-50">🦅</span>
+                        <p class="font-tribal text-2xl font-black">MAUI</p>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold uppercase tracking-widest mb-4 opacity-60">Status: Missing / Legend</p>
+                        <p class="text-xl leading-relaxed mb-6 font-bold">
+                            He is a <strong class="accent-text">Shapeshifter</strong> (someone who can change their physical form into animals).
+                        </p>
+                        <p class="text-xl leading-relaxed mb-6 font-bold">
+                            He was a <strong class="accent-text">Hero</strong> to all men, a <strong class="accent-text">Legendary</strong> warrior. But he stole the heart.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- ACT III: THE BIG WAVE (The Transition)     -->
+            <!-- ========================================== -->
+
+            <!-- PAGE 11: THE WARNING -->
+            <section class="slide text-center" id="slide-10">
+                <div class="max-w-4xl mx-auto flex flex-col items-center justify-center h-full">
+                    <span class="text-8xl mb-8 block drop-shadow-md">🌑</span>
+                    <h2 class="font-base font-bold tracking-widest mb-4 uppercase text-sm text-red-600 animate-pulse">Emergency</h2>
+                    <h1 class="text-5xl md:text-7xl font-tribal uppercase mb-8 font-black">The Darkness</h1>
+                    <div class="moana-panel p-10 max-w-3xl text-2xl leading-relaxed font-bold border-l-8 border-red-600 shadow-2xl">
+                        <p>"The darkness is spreading. There are no fish. The coconuts are black."</p>
+                        <p class="mt-4">"The reef is no longer safe. We must leave."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 12: THE OCEAN WAVE ACTIVATION (WOW MECHANIC) -->
+            <section class="slide" id="slide-11">
+                <div class="w-full max-w-4xl mx-auto flex flex-col items-center justify-center text-center h-full">
+                    <h2 class="font-base font-bold tracking-widest mb-4 uppercase text-sm accent-text animate-pulse">Critical Action Required</h2>
+                    <h1 class="text-5xl md:text-7xl font-tribal uppercase mb-10 font-black">The Ocean is Calling</h1>
+                    
+                    <p class="text-2xl font-bold mb-16 opacity-90 max-w-2xl">
+                        "You must find Maui and restore the heart. It is time to go."
+                    </p>
+                    
+                    <button onclick="triggerWaveEvent()" class="moana-btn px-12 py-6 text-3xl bg-blue-600 text-white shadow-[0_10px_0_#1e3a8a] hover:shadow-[0_5px_0_#1e3a8a] active:shadow-none border-none w-full max-w-md animate-bounce" id="wave-btn">
+                        CROSS THE REEF 🌊
+                    </button>
+                    <p class="text-sm font-bold opacity-60 uppercase tracking-widest mt-6">Student: Click to set sail.</p>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- THEME SHIFTS TO DEEP OCEAN DARK HERE       -->
+            <!-- ========================================== -->
+
+            <!-- PAGE 13: SCREENING PREP (OCEAN MODE) -->
+            <section class="slide text-center" id="slide-12">
+                <div class="max-w-4xl mx-auto flex flex-col items-center">
+                    <span class="text-8xl mb-8 block drop-shadow-[0_0_20px_#38bdf8]">🛶</span>
+                    <h2 class="font-base font-bold tracking-widest mb-4 uppercase text-sm accent-text">Video Evidence</h2>
+                    <h1 class="text-5xl md:text-7xl font-tribal uppercase mb-8 font-black">Wayfinder Mode</h1>
+                    <div class="moana-panel p-10 max-w-3xl border-l-8 border-l-accent text-xl leading-relaxed text-left shadow-[0_0_30px_rgba(56,189,248,0.2)]">
+                        <p class="mb-4 font-bold">> Watch the official teaser trailer.</p>
+                        <p class="mb-4">> Listen for Moana's name and her mission.</p>
+                        <p class="mb-4">> Pay attention to the water. It is alive.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 14: THE SCREENING ROOM -->
+            <section class="slide h-full" id="slide-13">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Surveillance Feed</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-6 text-center font-black">Moana: Teaser</h1>
+                
+                <div class="w-full max-w-5xl mx-auto rounded-xl overflow-hidden border-4 border-[var(--border-color)] bg-black shadow-[0_0_50px_rgba(56,189,248,0.2)] relative aspect-video shrink-0">
+                    <!-- YouTube Embed Official Teaser (Using Disney's recent teaser ID) -->
+                    <iframe class="absolute inset-0 w-full h-full" src="https://www.youtube.com/embed/cpP-fCG8PU8?rel=0" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </section>
+
+            <!-- PAGE 15: COMPREHENSION CHECK -->
+            <section class="slide" id="slide-14">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Data Analysis</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-8 text-center font-black">Comprehension Check</h1>
+                
+                <div class="space-y-6 max-w-4xl mx-auto w-full">
+                    <div class="moana-panel p-8 rounded-xl border-l-4 border-[var(--border-color)] interactive-card" onclick="this.classList.toggle('open')">
+                        <p class="font-bold text-2xl">> Q: Who is calling Moana?</p>
+                        <div class="reveal-content accent-text font-bold text-xl mt-4">
+                            [ RESPONSE: Her ancestors and the Ocean itself. ]
+                            <div class="follow-up-box mt-4 text-left">
+                                <p class="font-bold text-accent text-sm uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                <p class="font-medium text-base text-[var(--text-main)]">Have you ever felt a strong connection to a specific element of nature (ocean, forest, mountains)?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="moana-panel p-8 rounded-xl border-l-4 border-[var(--border-color)] interactive-card" onclick="this.classList.toggle('open')">
+                        <p class="font-bold text-2xl">> Q: What does Maui (Dwayne Johnson) do at the end of the video?</p>
+                        <div class="reveal-content accent-text font-bold text-xl mt-4">
+                            [ RESPONSE: He does a traditional war cry/dance and says "Chee hoo!" ]
+                            <div class="follow-up-box mt-4 text-left">
+                                <p class="font-bold text-accent text-sm uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                <p class="font-medium text-base text-[var(--text-main)]">In your culture, are there any traditional dances or chants used for celebration or preparation?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 16: TRAILER DISCUSSION (NEW) -->
+            <section class="slide" id="slide-15">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Emotional Response</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">Cinematic Magic</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-center">
+                    <span class="text-6xl mb-6 block">🎬 🎵</span>
+                    <p class="text-2xl font-bold mb-8 leading-relaxed opacity-90">
+                        "The trailer mixes beautiful ocean visuals with powerful tribal music. Did the music or the images give you goosebumps?"
+                    </p>
+                    
+                    <div class="speaking-starter mx-auto max-w-2xl text-left">
+                        <p class="font-bold text-accent font-tribal text-xl mb-2 tracking-widest">🗣️ Wayfinder Starter:</p>
+                        <p class="italic text-xl font-medium">"When I watched the water move, I felt... / The music sounded very..."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- ACT IV: THE MISSION (First Conditional)    -->
+            <!-- ========================================== -->
+
+            <!-- PAGE 17: GRAMMAR 2 - FIRST CONDITIONAL -->
+            <section class="slide" id="slide-16">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Grammar Module</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">First Conditional</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-center">
+                    <p class="text-2xl font-bold mb-6 opacity-90">We use the First Conditional to talk about future possibilities and real plans.</p>
+                    
+                    <div class="bg-black/30 p-8 rounded-2xl border border-[var(--border-color)] inline-block mt-4">
+                        <p class="text-2xl font-bold mb-4 border-b border-slate-600 pb-4">If + Present Simple, WILL + Verb</p>
+                        <p class="text-3xl font-tribal text-white">"If I <span class="accent-text">find</span> Maui, I <span class="accent-text">will save</span> my people."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 18: THE PROPHECY (MINIGAME) -->
+            <section class="slide" id="slide-17">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Interactive Challenge</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-8 text-center font-black">The Prophecy</h1>
+                <p class="text-center text-lg mb-8 opacity-80 font-bold max-w-2xl mx-auto">Click the cards to match the "If" clause with the correct future result.</p>
+
+                <div class="space-y-6 max-w-4xl mx-auto w-full text-xl font-bold">
+                    <div class="moana-panel p-6 rounded-xl flex items-center justify-between interactive-card" onclick="this.querySelector('.ans').classList.toggle('hidden')">
+                        <p>1. If Moana finds Maui...</p>
+                        <div class="ans hidden accent-text mt-4">
+                            > ...he will help her.
+                            <div class="follow-up-box mt-4 text-left">
+                                <p class="font-bold text-accent text-sm uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                <p class="font-medium text-base text-[var(--text-main)]">If you needed help on a difficult journey, who is the first person you would ask?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="moana-panel p-6 rounded-xl flex items-center justify-between interactive-card" onclick="this.querySelector('.ans').classList.toggle('hidden')">
+                        <p>2. If she doesn't cross the reef...</p>
+                        <div class="ans hidden accent-text mt-4">
+                            > ...the island will die.
+                            <div class="follow-up-box mt-4 text-left">
+                                <p class="font-bold text-accent text-sm uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                <p class="font-medium text-base text-[var(--text-main)]">If you never leave your comfort zone, what will happen to your personal growth?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="moana-panel p-6 rounded-xl flex items-center justify-between interactive-card" onclick="this.querySelector('.ans').classList.toggle('hidden')">
+                        <p>3. If they restore the heart...</p>
+                        <div class="ans hidden accent-text mt-4">
+                            > ...Te Fiti will heal the ocean.
+                            <div class="follow-up-box mt-4 text-left">
+                                <p class="font-bold text-accent text-sm uppercase tracking-widest mb-1">🗣️ Discussion Prompt:</p>
+                                <p class="font-medium text-base text-[var(--text-main)]">If humanity works together, do you think we will heal the environment?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 19: CONDITIONAL SPEAKING GAME (NEW) -->
+            <section class="slide" id="slide-18">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Applied Grammar</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">Ocean Scenarios</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-center">
+                    <p class="text-2xl font-bold mb-8 opacity-90 max-w-2xl mx-auto">
+                        Complete the First Conditional sentences creatively based on the dangers of the ocean.
+                    </p>
+                    
+                    <div class="space-y-8 text-left max-w-2xl mx-auto">
+                        <div class="speaking-starter m-0 mt-4">
+                            <p class="font-bold text-accent font-tribal text-xl mb-2 tracking-widest">🗣️ Scenario 1:</p>
+                            <p class="italic text-xl font-medium">"If a storm hits our boat, I will [ hide / steer / panic ]!"</p>
+                        </div>
+                        <div class="speaking-starter m-0 mt-4 border-l-4 border-green-400">
+                            <p class="font-bold text-green-400 font-tribal text-xl mb-2 tracking-widest">🗣️ Scenario 2:</p>
+                            <p class="italic text-xl font-medium">"If we find the Lava Demon, we will..."</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 20: THE HEART OF TE FITI -->
+            <section class="slide" id="slide-19">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm text-[var(--accent)] text-center">Interactive Relic</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black text-white">Heart of Te Fiti</h1>
+                
+                <div class="w-full max-w-4xl mx-auto flex flex-col items-center justify-center">
+                    <div class="te-fiti-stone mb-12" onclick="revealHeartSecret()"></div>
+                    
+                    <div id="heart-secret" class="hidden moana-panel p-8 text-center border-t-4 border-emerald-400">
+                        <h3 class="font-tribal text-3xl font-black text-emerald-400 mb-4">Destiny & Sacrifice</h3>
+                        <p class="text-xl leading-relaxed font-bold">
+                            The heart is a symbol of creation. To restore it, one must be willing to sacrifice their own safety for the greater good of the world.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- ACT V: ROLEPLAY & CONCLUSION               -->
+            <!-- ========================================== -->
+
+            <!-- PAGE 21: CASTING CALL (ROLEPLAY) -->
+            <section class="slide" id="slide-20">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Interactive Speaking</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-8 text-center font-black">Casting Call</h1>
+                
+                <div class="flex flex-col md:flex-row gap-6 w-full max-w-5xl mx-auto h-[45vh]">
+                    <!-- Teacher (Ocean) -->
+                    <div class="flex-1 moana-panel p-8 flex flex-col justify-center text-center relative border-t-4 border-blue-400">
+                        <h3 class="text-2xl font-black mb-2 uppercase text-blue-400 font-tribal">Teacher</h3>
+                        <p class="text-sm opacity-60 tracking-widest mb-8 font-bold">Plays: The Ancestors (Whispering)</p>
+                        <p class="text-2xl italic mb-6 font-bold">"Moana... it is time."</p>
+                        <p class="text-2xl italic font-bold">"If you don't go, the darkness will consume everything."</p>
+                    </div>
+                    
+                    <!-- Student (Moana) -->
+                    <div class="flex-1 moana-panel p-8 flex flex-col justify-center text-center relative border-t-4 border-emerald-400 bg-emerald-900/20">
+                        <h3 class="text-2xl font-black mb-2 uppercase text-emerald-400 font-tribal">Student</h3>
+                        <p class="text-sm opacity-60 tracking-widest mb-8 font-bold">Plays: Moana (Confident)</p>
+                        <p class="text-2xl italic mb-6 font-bold">"I am Moana of Motunui!"</p>
+                        <p class="text-2xl italic font-bold">"I will cross the reef and I will restore the heart!"</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 22: ADVANCED SPEAKING (METAPHORS) - NEW -->
+            <section class="slide" id="slide-21">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Deep Discussion</h2>
+                <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-10 text-center font-black">Wayfinding in Life</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-center">
+                    <span class="text-6xl mb-6 block">🧭 🌌</span>
+                    <p class="text-2xl font-bold mb-8 leading-relaxed opacity-90 max-w-2xl mx-auto italic">
+                        "Wayfinders navigate the ocean by reading the stars and the currents. Sometimes in life, we don't have a map. We just have to trust our instincts."
+                    </p>
+                    
+                    <div class="speaking-starter mx-auto max-w-2xl text-left">
+                        <p class="font-bold text-accent font-tribal text-xl mb-2 tracking-widest">🗣️ Wayfinder Starter:</p>
+                        <p class="italic text-xl font-medium">"When I feel lost in life, I usually look for guidance from..."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 23: DISCUSSION (CALLING) -->
+            <section class="slide" id="slide-22">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Open Debate</h2>
+                <h1 class="text-4xl font-tribal uppercase mb-10 text-center font-black">Personal Calling</h1>
+                
+                <div class="moana-panel p-10 max-w-4xl mx-auto w-full text-center">
+                    <span class="text-6xl mb-6 block">🌟</span>
+                    <p class="text-2xl font-bold leading-relaxed mb-8 opacity-90">
+                        "Do you have a 'calling' in life? Something you feel you MUST do, like a passion, a career, or helping someone?"
+                    </p>
+                    
+                    <div class="speaking-starter mx-auto max-w-2xl text-left">
+                        <p class="font-bold text-accent font-tribal text-xl mb-2 tracking-widest">🗣️ Wayfinder Starter:</p>
+                        <p class="italic text-xl font-medium">"I believe my true calling is... because it makes me feel..."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 24: CONNECTED SPEECH -->
+            <section class="slide" id="slide-23">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Listening Module</h2>
+                <h1 class="text-4xl font-tribal uppercase mb-10 text-center font-black">Connected Speech</h1>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full items-center">
+                    <div class="moana-panel p-8 text-center h-full flex flex-col justify-center">
+                        <span class="text-sm font-bold uppercase tracking-widest opacity-50 mb-4 block">Formal Written English</span>
+                        <p class="text-3xl font-bold mb-4">"I am Moana."</p>
+                        <p class="text-3xl font-bold">"I am going to save my people."</p>
+                    </div>
+                    <div class="moana-panel p-8 text-center border-l-4 border-accent h-full flex flex-col justify-center">
+                        <span class="text-sm font-bold uppercase tracking-widest opacity-50 mb-4 block">Fast Spoken English</span>
+                        <p class="text-4xl font-black font-tribal accent-text mb-4">"I'm Moana."</p>
+                        <p class="text-4xl font-black font-tribal accent-text">"I'm gonna save my people."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 25: HOMEWORK DIRECTIVE -->
+            <section class="slide" id="slide-24">
+                <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text text-center">Post-Class Assignment</h2>
+                <h1 class="text-4xl font-tribal uppercase mb-10 text-center font-black">The Wayfinder Log</h1>
+                
+                <div class="moana-panel p-10 max-w-3xl mx-auto w-full relative transform -rotate-1 border-4 border-dashed border-[var(--border-color)]">
+                    <h3 class="text-3xl font-black mb-6 uppercase border-b-2 border-current pb-4 font-tribal tracking-widest">Assignment Brief:</h3>
+                    <p class="text-xl leading-loose font-bold mb-6">
+                        "Imagine you are a Wayfinder preparing to cross the reef."
+                    </p>
+                    <ul class="list-disc pl-8 text-lg font-bold space-y-4 mb-8 opacity-90">
+                        <li>Write 5 <strong class="accent-text">"If" sentences (First Conditional)</strong> about your next adventure.</li>
+                        <li>Ex: "If I see a storm, I will change direction."</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PAGE 26: APPRAISAL & END -->
+            <section class="slide" id="slide-25">
+                <div class="page-content items-center text-center">
+                    <h2 class="font-base font-bold tracking-widest mb-2 uppercase text-sm accent-text">Mission Accomplished</h2>
+                    <h1 class="text-4xl md:text-5xl font-tribal uppercase mb-8 font-black">Journey's End</h1>
+                    
+                    <div class="space-y-4 max-w-2xl w-full text-xl font-bold text-left mb-12">
+                        <label class="flex items-center gap-6 p-6 moana-panel rounded-xl cursor-pointer">
+                            <input type="checkbox" class="w-8 h-8 accent-accent">
+                            <span class="mt-1 opacity-90">Nautical vocabulary mapped.</span>
+                        </label>
+                        <label class="flex items-center gap-6 p-6 moana-panel rounded-xl cursor-pointer">
+                            <input type="checkbox" class="w-8 h-8 accent-accent">
+                            <span class="mt-1 opacity-90">Gerunds as subjects discussed.</span>
+                        </label>
+                        <label class="flex items-center gap-6 p-6 moana-panel rounded-xl cursor-pointer">
+                            <input type="checkbox" class="w-8 h-8 accent-accent">
+                            <span class="mt-1 opacity-90">First Conditional mastered.</span>
+                        </label>
+                    </div>
+
+                    <div class="border-t-2 border-current pt-10 w-full flex flex-col items-center">
+                        <p class="mb-8 text-2xl font-bold max-w-2xl mx-auto">Rate this trailer:</p>
+                        <div class="flex justify-center gap-4 md:gap-8 mb-12">
+                            <button onclick="rate(1)" class="shell-rating text-6xl md:text-8xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-lg">🐚</button>
+                            <button onclick="rate(2)" class="shell-rating text-6xl md:text-8xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-lg">🐚</button>
+                            <button onclick="rate(3)" class="shell-rating text-6xl md:text-8xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-lg">🐚</button>
+                            <button onclick="rate(4)" class="shell-rating text-6xl md:text-8xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-lg">🐚</button>
+                            <button onclick="rate(5)" class="shell-rating text-6xl md:text-8xl grayscale opacity-30 hover:scale-110 transition-transform filter drop-shadow-lg">🐚</button>
+                        </div>
+                        <div id="rat-hub" class="hidden p-6 moana-panel rounded-xl font-bold text-2xl text-center uppercase tracking-widest accent-text w-max mx-auto font-tribal">> RATED <span id="star-c" class="text-white mx-2 font-black text-4xl"></span> SHELLS.</div>
+                        
+                        <button onclick="window.location.reload();" class="mt-12 moana-btn px-12 py-4 text-xl shadow-lg border-2 border-transparent">
+                            Return to Motunui
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- DASHBOARD (Bottom Control) -->
+        <footer class="fixed bottom-0 left-0 w-full h-16 moana-panel rounded-none border-t-2 border-b-0 border-l-0 border-r-0 border-[var(--border-color)] z-40 flex items-center justify-between px-4 md:px-8 transition-colors duration-1000" style="cursor: default;">
+            <div class="hidden md:flex flex-1 items-center gap-2">
+                <span class="font-black text-xl tracking-[0.1em] uppercase accent-text font-tribal">WOLFLIX</span>
+                <span class="text-sm uppercase tracking-widest border-l-2 border-[var(--border-color)] pl-2 opacity-70 font-bold">Masterclass</span>
+            </div>
+
+            <div class="flex items-center justify-center flex-1 gap-6">
+                <button onclick="prevSlide()" class="w-10 h-10 flex items-center justify-center border-4 border-[var(--border-color)] rounded-full hover:bg-[var(--accent)] hover:text-[var(--btn-text)] transition-colors bg-[var(--bg-top)]/20" title="Previous Phase">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><path d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <div class="w-32 bg-black/20 h-3 rounded-full overflow-hidden border-2 border-[var(--border-color)]">
+                    <div id="lcd-prog" class="h-full bg-[var(--accent)] w-0 transition-all duration-300 shadow-[0_0_10px_var(--accent)]"></div>
+                </div>
+                <button onclick="nextSlide()" class="w-10 h-10 flex items-center justify-center border-4 border-[var(--border-color)] rounded-full hover:bg-[var(--accent)] hover:text-[var(--btn-text)] transition-colors bg-[var(--bg-top)]/20" title="Next Phase">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <div class="flex-1 text-right font-tribal font-black tracking-widest uppercase text-xl">
+                Page <span id="page-num" class="accent-text ml-1">01</span> <span class="opacity-50 text-sm font-base">/ 26</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- SLIDE-OUT NOTEPAD -->
+    <aside id="notepad-panel" class="fixed top-16 right-0 w-full max-w-md h-[calc(100vh-9rem)] bg-[var(--bg-top)] border-l-8 border-[var(--border-color)] z-50 translate-x-full flex flex-col shadow-[-10px_0px_50px_rgba(0,0,0,0.5)] transition-transform duration-500 text-[var(--text-main)]">
+        <div class="p-4 border-b-4 border-[var(--border-color)] bg-[var(--panel-bg)] flex justify-between items-center">
+            <h2 class="font-tribal font-black uppercase tracking-widest text-lg flex items-center gap-2 accent-text">
+                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Teacher's Notes
+            </h2>
+            <button onclick="toggleNotepad()" class="text-muted hover:text-accent font-black text-2xl px-2">✕</button>
+        </div>
+        <textarea class="flex-1 w-full bg-transparent p-6 font-base font-bold text-xl leading-relaxed outline-none resize-none placeholder:opacity-50" placeholder="Type your class notes or student feedback here..."></textarea>
+    </aside>
+
+    <!-- JS LOGIC -->
+    <script>
+        // --- 1. Pagination Logic ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function updateUI() {
+            document.getElementById('page-num').innerText = (currentSlide + 1).toString().padStart(2, '0');
+            
+            const prog = document.getElementById('lcd-prog');
+            if(totalSlides > 1) prog.style.width = `${(currentSlide / (totalSlides - 1)) * 100}%`;
+            
+            // Hard fallback: Ativa Ocean Mode a partir da página 12 (índice 11 - Screening Prep) caso falhe a transição na Onda
+            if (currentSlide >= 12 && !document.body.classList.contains('theme-ocean')) {
+                document.body.classList.add('theme-ocean');
+            } else if (currentSlide < 11 && document.body.classList.contains('theme-ocean')) {
+                document.body.classList.remove('theme-ocean');
+                const waveBtn = document.getElementById('wave-btn');
+                if(waveBtn) waveBtn.disabled = false;
+            }
+        }
+
+        function goToSlide(i) {
+            if (i < 0 || i >= totalSlides) return;
+            slides.forEach(s => s.classList.remove('active'));
+            currentSlide = i;
+            slides[currentSlide].classList.add('active');
+            updateUI();
+        }
+
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if(e.key === 'ArrowRight') nextSlide();
+            if(e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // --- 2. Fullscreen & Notepad ---
+        function toggleFullscreen() {
+            const doc = window.document;
+            const docEl = doc.documentElement;
+            const req = docEl.requestFullscreen || docEl.webkitRequestFullScreen || docEl.msRequestFullscreen;
+            const exit = doc.exitFullscreen || doc.webkitExitFullscreen || doc.msExitFullscreen;
+            try {
+                if (!doc.fullscreenElement) {
+                    const promise = req ? req.call(docEl) : null;
+                    if (promise && promise.catch) promise.catch(err => console.warn(err));
+                } else {
+                    const promise = exit ? exit.call(doc) : null;
+                    if (promise && promise.catch) promise.catch(err => console.warn(err));
+                }
+            } catch (err) { console.warn(err); }
+        }
+
+        function toggleNotepad() {
+            document.getElementById('notepad-panel').classList.toggle('translate-x-full');
+        }
+
+        // --- 3. Praise System ---
+        function triggerPraise(textHTML) {
+            const popup = document.getElementById('praise-popup');
+            const textContainer = document.getElementById('praise-text');
+            
+            textContainer.innerHTML = textHTML;
+            popup.classList.remove('hidden');
+            popup.classList.add('praise-anim');
+            
+            setTimeout(() => {
+                popup.classList.remove('praise-anim');
+                popup.classList.add('hidden');
+            }, 2000);
+        }
+
+        // --- 4. THE OCEAN WAVE EVENT (Transition) ---
+        function triggerWaveEvent() {
+            const btn = document.getElementById('wave-btn');
+            btn.disabled = true;
+            
+            const wave = document.getElementById('ocean-wave');
+            wave.classList.add('wave-crash');
+            
+            // Troca o tema visual enquanto a onda cobre a tela
+            setTimeout(() => {
+                document.body.classList.remove('theme-island');
+                document.body.classList.add('theme-ocean');
+            }, 800);
+
+            // Avança slide automaticamente e baixa a onda
+            setTimeout(() => {
+                nextSlide(); 
+                wave.classList.remove('wave-crash');
+            }, 1500);
+        }
+
+        // --- 5. Reveal Te Fiti Secret ---
+        function revealHeartSecret() {
+            const secret = document.getElementById('heart-secret');
+            secret.classList.remove('hidden');
+            secret.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            triggerPraise('THE HEART IS RESTORED! 💚');
+        }
+
+        // --- 6. Rating (Shells) ---
+        function rate(n) {
+            const drops = document.querySelectorAll('.shell-rating');
+            drops.forEach((d, i) => {
+                d.classList.toggle('grayscale', i >= n);
+                d.classList.toggle('opacity-30', i >= n);
+            });
+            document.getElementById('rat-hub').classList.remove('hidden');
+            document.getElementById('star-c').innerText = n;
+        }
+
+        // Initialize
+        updateUI();
+    </script>
+</body>
+</html>
